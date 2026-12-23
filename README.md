@@ -42,4 +42,7 @@ Read the README on the branch you want to run. It contains the required
 services, environment variables, installation commands, example commands, and
 behavior of that branch's scripts.
 
+For a cross-branch overview of the repository's components and runtime flows,
+see the [Project Architecture Blueprint](./Project_Architecture_Blueprint.md).
+
 Never commit `.env` files or API keys to the repository.
