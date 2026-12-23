@@ -1,50 +1,45 @@
 # LangChain Projects
 
-Small Python examples exploring LangChain models, chains, and tool-using agents.
+A collection of focused Python examples for learning LangChain and agent
+tool-calling patterns. Each branch contains one or more independent examples,
+with dependencies and setup instructions specific to that branch.
 
-## Projects
+## Branches
 
-| Branch | Example | Description |
-| --- | --- | --- |
-| [`hello-world`](https://github.com/Kesigan/langchain-projects/tree/hello-world) | [`main.py`](https://github.com/Kesigan/langchain-projects/blob/hello-world/main.py), [`qroq-models.py`](https://github.com/Kesigan/langchain-projects/blob/hello-world/qroq-models.py) | Includes the Ollama summary example and a script that lists models available through Groq. |
-| [`search-agent`](https://github.com/Kesigan/langchain-projects/tree/search-agent) | [`main.py`](https://github.com/Kesigan/langchain-projects/blob/search-agent/main.py) | Uses an OpenAI chat model with Tavily Search in a LangChain agent. |
+| Branch | Description |
+| --- | --- |
+| [`hello-world`](https://github.com/Kesigan/langchain-projects/tree/hello-world) | Summarizes text with a local Ollama model and lists models available through the Groq API. |
+| [`search-agent`](https://github.com/Kesigan/langchain-projects/tree/search-agent) | Uses an OpenAI chat model, Tavily Search, Pydantic structured output, and LangChain's agent API. |
+| [`agent-under-the-hood`](https://github.com/Kesigan/langchain-projects/tree/agent-under-the-hood) | Compares LangChain tool calling, Ollama function calling, and a raw ReAct-style agent loop. |
 
-## Requirements
+## Prerequisites
 
 - Python 3.12 or newer
 - [uv](https://docs.astral.sh/uv/)
 
-Clone the repository, switch to the branch you want to run, and install its dependencies:
+Provider-specific requirements are listed in each branch's README.
+
+## Using a branch
 
 ```bash
 git clone https://github.com/Kesigan/langchain-projects.git
 cd langchain-projects
-git switch search-agent  # or hello-world
+git switch <branch-name>
 uv sync
 ```
 
-## Run an example
-
-For `hello-world`, install and start Ollama, then download the model used by the example:
+For example:
 
 ```bash
-ollama pull gemma3:270m
+git switch hello-world
+uv sync
 uv run python main.py
 ```
 
-For `search-agent`, set your OpenAI and Tavily API keys in the environment (or in a local `.env` file):
+## Documentation
 
-```bash
-export OPENAI_API_KEY="your-openai-api-key"
-export TAVILY_API_KEY="your-tavily-api-key"
-uv run python main.py
-```
+Read the README on the branch you want to run. It contains the required
+services, environment variables, installation commands, example commands, and
+behavior of that branch's scripts.
 
-On the `hello-world` branch, the Groq model-list example requires `GROQ_API_KEY`:
-
-```bash
-export GROQ_API_KEY="your-groq-api-key"
-uv run python qroq-models.py
-```
-
-Never commit API keys or other secrets to the repository.
+Never commit `.env` files or API keys to the repository.
