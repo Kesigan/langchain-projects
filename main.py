@@ -2,6 +2,9 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+from typing import List
+from pydantic import BaseModel, Field
+
 from langchain.agents import create_agent
 from langchain.tools import tool
 from langchain_core.messages import HumanMessage
@@ -26,9 +29,20 @@ from langchain_tavily import TavilySearch
 #     return tavily_client.search(query)
 
 
+class Source(BaseModel):
+    """Schema for a source used by the agent."""
+
+    url: str = Field(description="The URL of the source.")
+
+class AgentResponse(BaseModel):
+    """Schema for the agent's response with answer and sources."""
+
+    answer: str = Field(description="The answer provided by the agent to the query.")
+    sources: List[Source] = Field(default_factory=list, description="List of sources used by the agent.")
+
 llm = ChatOpenAI(model="gpt-4o", temperature=0)
 tools = [TavilySearch()]
-agent = create_agent(llm, tools)
+agent = create_agent(llm, tools, response_format=AgentResponse)
 
 
 def main():
