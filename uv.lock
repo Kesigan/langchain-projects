@@ -548,6 +548,7 @@ dependencies = [
     { name = "langchain-openai" },
     { name = "langchain-openapi" },
     { name = "python-dotenv" },
+    { name = "requests" },
 ]
 
 [package.metadata]
@@ -559,6 +560,7 @@ requires-dist = [
     { name = "langchain-openai", specifier = ">=1.8.11" },
     { name = "langchain-openapi", specifier = ">=0.1.1" },
     { name = "python-dotenv", specifier = ">=1.2.4" },
+    { name = "requests", specifier = ">=2.32.0" },
 ]
 
 [[package]]

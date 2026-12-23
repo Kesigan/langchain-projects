@@ -1,7 +1,7 @@
 [project]
 name = "langchain-projects"
 version = "0.1.0"
-description = "Add your description here"
+description = "LangChain Ollama summary and Groq model-list examples"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
@@ -12,4 +12,5 @@ dependencies = [
     "langchain-openai>=1.8.11",
     "langchain-openapi>=0.1.1",
     "python-dotenv>=1.2.4",
+    "requests>=2.32.0",
 ]
